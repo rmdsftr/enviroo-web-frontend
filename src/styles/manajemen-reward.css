@@ -925,6 +925,10 @@
         flex-direction: column;
     }
 
+    .mr-card-percent {
+        align-self: flex-start;
+    }
+
     .mr-form-row {
         grid-template-columns: 1fr;
     }

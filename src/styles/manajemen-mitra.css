@@ -20,6 +20,12 @@
     border: none;
     box-shadow: none;
     border-radius: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mm-card .table-wrapper::-webkit-scrollbar {
+    display: none;
 }
 
 .mm-card-pagination {

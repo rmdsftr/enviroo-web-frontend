@@ -356,7 +356,7 @@ export default function SetoranSampahDashboard({ bankId }: Props) {
                         />
                     </div>
                 </div>
-                <hr style={{ border: "none", borderTop: "1px solid #e8f0eb", margin: "0" }} />
+                <hr className="ssd-divider" />
 
                 <FilterPill
                     options={GROUP_OPTIONS}

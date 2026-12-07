@@ -266,7 +266,7 @@ export default function KatalogPage() {
                                     width="280px"
                                 />
                             )}
-                            <div style={{ display: "flex", gap: "8px" }}>
+                            <div className="katalog-action-buttons">
                                 {(isAdminBsi || isAdminBsu || isAdminBsm) && !(activeTab === "barang" && isViewingBSU) && (
                                     <Button icon={<FaFileExport />} color="secondary" variant="outline" size="small" isRounded disabled={isExporting} onClick={handleExport}>
                                         {isExporting ? "Mengunduh..." : "Ekspor Data"}

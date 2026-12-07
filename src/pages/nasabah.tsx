@@ -111,7 +111,7 @@ export default function NasabahPage() {
                 </div>
             </div>
 
-            <div className="statistik">
+            <div className="statistik statistik--compact">
                 <StatistikLayout icon={FaUsers} angka={stats.total} status="Total Nasabah" variant="default" />
                 <StatistikLayout icon={FaCircleCheck} angka={stats.aktif} status="Aktif" variant="success" />
                 <StatistikLayout icon={FaCircleXmark} angka={stats.nonaktif} status="Nonaktif" variant="danger" />

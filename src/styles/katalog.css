@@ -73,6 +73,11 @@
     justify-content: space-between;
 }
 
+.katalog-action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
 
 .katalog-content-layout {
     display: grid;
@@ -596,10 +601,19 @@ input[type=number] {
 
     .katalog-action-row {
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 18px 10px;
     }
 
     .katalog-action-row .searchbar { width: 100% !important; }
+
+    .katalog-action-buttons {
+        width: 100%;
+    }
+
+    .katalog-action-buttons .btn {
+        flex: 1;
+        min-width: 0;
+    }
 
     .katalog-content-layout,
     .katalog-content-layout:has(.katalog-filter-sidebar) {

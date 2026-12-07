@@ -269,22 +269,20 @@ export default function ProfilPage() {
                     Pengaturan Akun
                 </h2>
                 <div className="profil-settings-card">
-                    <div className="profil-settings-list">
-                        <div className="profil-settings-block">
-                            <div className="profil-settings-item" onClick={() => navigate("/manage-password?from=profil")}>
-                                <div className="profil-settings-left">
-                                    <div className="profil-settings-icon icon-password">
-                                        <FaLock />
-                                    </div>
-                                    <div className="profil-settings-text">
-                                        <span className="profil-settings-title">Ubah Password</span>
-                                        <span className="profil-settings-desc">••••••••</span>
-                                    </div>
-                                </div>
-                                <FaChevronRight className="profil-settings-chevron" />
-                            </div>
-                        </div>
-                    </div>
+                    <button
+                        type="button"
+                        className="profil-settings-item"
+                        onClick={() => navigate("/manage-password?from=profil")}
+                    >
+                        <span className="profil-settings-icon icon-password">
+                            <FaLock />
+                        </span>
+                        <span className="profil-settings-text">
+                            <span className="profil-settings-title">Ubah Password</span>
+                            <span className="profil-settings-desc">Perbarui kata sandi akun Anda</span>
+                        </span>
+                        <FaChevronRight className="profil-settings-chevron" aria-hidden="true" />
+                    </button>
                 </div>
             </div>
         </div>

@@ -160,4 +160,33 @@
     .statistik {
         grid-template-columns: 1fr;
     }
+
+    .statistik.statistik--compact {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .statistik--compact .stat-card {
+        gap: 8px;
+        padding: 12px 10px;
+    }
+
+    .statistik--compact .stat-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .statistik--compact .stat-number {
+        font-size: 20px;
+    }
+
+    .statistik--compact .stat-status {
+        font-size: 8.5px;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }

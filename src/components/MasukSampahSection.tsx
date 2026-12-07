@@ -60,7 +60,7 @@ export default function MasukSampahSection({ bankId }: Props) {
                     <FilterRange from={from} to={to} onChange={(f, t) => { setFrom(f); setTo(t); }} />
                 </div>
             </div>
-            <hr style={{ border: "none", borderTop: "1px solid #e8f0eb", margin: "0" }} />
+            <hr className="ssd-divider" />
 
             {loading ? (
                 <div className="ssd-state">Memuat data...</div>
@@ -112,7 +112,7 @@ export default function MasukSampahSection({ bankId }: Props) {
                                             transition: "width 0.4s ease" }} />
                                     </div>
 
-                                    <div style={{ display: "flex", gap: "12px" }}>
+                                    <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                                         <span style={{ fontSize: "10.5px", color: "#a0b5a8" }}>
                                             Masuk: <strong style={{ color: "#4a5f52" }}>{formatQty(item.total_masuk, item.satuan)}</strong>
                                         </span>

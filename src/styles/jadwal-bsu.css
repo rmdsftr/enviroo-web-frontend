@@ -1770,8 +1770,23 @@
 .jadwal-cal-chip.dead .jadwal-cal-chip-text { color: #7a9e8a !important; }
 
 @media (max-width: 768px) {
-    .jadwal-cal-header { flex-direction: column; align-items: flex-start; }
-    .jadwal-cal-cell   { min-height: 68px; padding: 6px 4px; }
+    .jadwal-cal-header { flex-direction: column; align-items: flex-start; padding: 16px 16px 12px; }
+    .jadwal-cal-nav { width: 100%; justify-content: space-between; }
+    .jadwal-cal-nav span { min-width: 0; }
+    .jadwal-cal-dh     { min-width: 0; }
+    .jadwal-cal-cell   { min-height: 68px; padding: 6px 4px; min-width: 0; }
     .jadwal-cal-chip-text { display: none; }
     .jadwal-cal-overflow  { display: none; }
+    .jadwal-cal-detail-panel { padding: 14px 16px; }
+    .jadwal-cal-detail-item  { flex-wrap: wrap; row-gap: 6px; }
+}
+
+@media (max-width: 480px) {
+    .jadwal-cal-dh { font-size: 9px; letter-spacing: 0.2px; padding: 8px 0; }
+    .jadwal-cal-cell { min-height: 56px; padding: 5px 2px; gap: 3px; }
+    .jadwal-cal-date-num { width: 21px; height: 21px; font-size: 11px; align-self: center; }
+    .jadwal-cal-chip { padding: 2px 3px; justify-content: center; }
+    .jadwal-cal-detail-panel { padding: 12px; }
+    .jadwal-cal-detail-item { padding: 10px; gap: 8px; }
+    .jadwal-cal-detail-time { font-size: 10px; padding: 3px 6px; }
 }

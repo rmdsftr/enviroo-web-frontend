@@ -18,18 +18,9 @@ const LIMIT = 10;
 
 function RankLabel({ from, to }: { from: number; to: number }) {
     return (
-        <div style={{
-            display: "inline-flex", alignItems: "center", gap: "6px",
-            background: "rgba(78,167,113,0.07)", border: "1px solid rgba(78,167,113,0.2)",
-            borderRadius: "8px", padding: "5px 12px", width: "fit-content",
-        }}>
-            <span style={{ fontSize: "10px", fontWeight: 600, color: "#013236" ,
-                textTransform: "uppercase", letterSpacing: "0.4px" }}>
-                Ranking
-            </span>
-            <span style={{ fontSize: "13px", fontWeight: 600, color: "#7cba0a"}}>
-                #{from} – #{to}
-            </span>
+        <div className="ssd-stat-tile ssd-rank-label">
+            <span className="ssd-rank-label-key">Ranking</span>
+            <span className="ssd-rank-label-val">#{from} – #{to}</span>
         </div>
     );
 }
@@ -147,7 +138,7 @@ export default function KontribusiNasabahSection({ bankId }: Props) {
                     />
                 </div>
             </div>
-            <hr style={{ border: "none", borderTop: "1px solid #e8f0eb", margin: "0" }} />
+            <hr className="ssd-divider" />
 
             {loading ? (
                 <div className="ssd-state">Memuat data...</div>
@@ -160,9 +151,9 @@ export default function KontribusiNasabahSection({ bankId }: Props) {
                 </div>
             ) : (
                 <>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div className="ssd-toolbar">
                         <RankLabel from={globalOffset + 1} to={globalOffset + data.length} />
-                        <div style={{ minWidth: "180px" }}>
+                        <div className="ssd-toolbar-select">
                             <Dropdown
                                 options={sortOptions}
                                 value={sortBy}
@@ -172,7 +163,7 @@ export default function KontribusiNasabahSection({ bankId }: Props) {
                             />
                         </div>
                     </div>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                    <div className="kns-columns">
                         <div className="kns-list">
                             {col1.map((item, idx) => (
                                 <NasabahRow key={item.nasabah_id} item={item} rank={globalOffset + idx + 1} sortBy={sortBy} />
