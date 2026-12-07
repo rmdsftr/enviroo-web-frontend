@@ -75,7 +75,7 @@ export default function InformasiPage() {
             <div className="info-header">
                 <div className="info-header__left">
                     <div className="info-header__title-row">
-                        <p className="judul">Kelola Konten Informasi</p>
+                        <p className="judul">Kelola Informasi</p>
                         {pagination && (
                             <span className="info-total">{pagination.total} konten</span>
                         )}
@@ -98,7 +98,7 @@ export default function InformasiPage() {
                 </div>
             </div>
 
-            <div className="n-filter-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 24px 20px', gap: '16px', flexWrap: 'wrap' }}>
+            <div className="n-filter-row">
                 <FilterPill
                     options={STATUS_OPTIONS}
                     activeValue={filterStatus}
@@ -109,11 +109,11 @@ export default function InformasiPage() {
             <div className="info-divider"></div>
 
             {isLoading ? (
-                <div style={{ padding: '60px 24px', textAlign: 'center', color: '#6b9080', fontSize: '13px', fontFamily: 'Poppins, sans-serif' }}>
+                <div className="info-state info-state--loading">
                     Memuat konten...
                 </div>
             ) : kontenList.length === 0 ? (
-                <div style={{ padding: '60px 24px', textAlign: 'center', color: '#aac4b5', fontSize: '13px', fontFamily: 'Poppins, sans-serif' }}>
+                <div className="info-state">
                     {filterStatus === "draft" ? "Tidak ada draft tersimpan." :
                      filterStatus === "published" ? "Belum ada konten yang dipublikasikan." :
                      "Belum ada konten. Klik \"Unggah Konten\" untuk memulai."}

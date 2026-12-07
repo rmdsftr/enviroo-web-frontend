@@ -34,3 +34,17 @@
     background: var(--c-accent);
     box-shadow: 0 3px 10px rgba(148, 223, 12, 0.30);
 }
+
+@media (max-width: 768px) {
+    .tabs-container {
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .tabs-container::-webkit-scrollbar {
+        display: none;
+    }
+}

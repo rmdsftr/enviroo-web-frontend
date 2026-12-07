@@ -59,6 +59,26 @@
     white-space: nowrap;
 }
 
+.n-filter-row {
+    display: flex;
+    align-items: center;
+    padding: 0 24px 20px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.info-state {
+    padding: 60px 24px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #aac4b5;
+}
+
+.info-state--loading {
+    color: #6b9080;
+}
+
 .info-divider {
     height: 1px;
     background: rgba(1, 50, 54, 0.06);
@@ -92,5 +112,33 @@
 
     .info-header {
         padding: 16px 16px 12px 16px;
+    }
+
+    .info-header__left {
+        min-width: 0;
+    }
+
+    .info-header__title-row {
+        align-items: flex-start;
+    }
+
+    .info-header__right {
+        width: 100%;
+    }
+
+    .info-header__right .btn {
+        width: 100%;
+    }
+
+    .n-filter-row {
+        padding: 0 16px 16px;
+    }
+
+    .info-divider {
+        margin: 0 16px 20px;
+    }
+
+    .info-state {
+        padding: 48px 16px;
     }
 }

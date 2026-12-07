@@ -41,13 +41,6 @@
     max-width: 560px;
 }
 
-.riwayat-hero-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
 .riwayat-filter-row {
     display: flex;
     justify-content: space-between;
@@ -63,8 +56,7 @@
     flex-wrap: wrap;
 }
 
-.riwayat-loading,
-.riwayat-coming-soon {
+.riwayat-loading {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -83,12 +75,59 @@
 }
 
 @media (max-width: 900px) {
-    .riwayat-hero-right {
-        width: 100%;
-        justify-content: flex-start;
-    }
-
     .riwayat-pagination-row {
         justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .riwayat-page {
+        padding: 0 16px 28px;
+    }
+
+    .riwayat-hero {
+        padding: 20px 0 6px;
+    }
+
+    .riwayat-hero-left {
+        min-width: 0;
+    }
+
+    .riwayat-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .riwayat-filter-row .searchbar {
+        width: 100% !important;
+    }
+
+    .riwayat-filter-row .filter-range {
+        width: 100%;
+        gap: 4px;
+    }
+
+    .riwayat-filter-row .filter-range-group,
+    .riwayat-filter-row .fr-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .riwayat-filter-row .fr-trigger {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 8px;
+    }
+
+    .riwayat-filter-right {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .riwayat-filter-right .btn {
+        width: 100%;
     }
 }
