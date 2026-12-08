@@ -70,6 +70,12 @@
     gap: 12px;
 }
 
+.nasabah-pagination {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 24px;
+}
+
 .nasabah-pagination-info {
     font-family: 'Poppins', sans-serif;
     font-size: 12px;
@@ -306,5 +312,10 @@
     .nasabah-pagination-row {
         flex-direction: column;
         align-items: center;
+    }
+
+    .nasabah-pagination {
+        justify-content: center;
+        padding: 0 16px;
     }
 }

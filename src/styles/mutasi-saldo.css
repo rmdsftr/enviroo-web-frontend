@@ -214,6 +214,7 @@
     align-items: center;
     justify-content: center;
     padding: 24px;
+    overflow-y: auto;
 }
 
 .ms-modal {
@@ -221,6 +222,7 @@
     border-radius: 20px;
     width: 100%;
     max-width: 460px;
+    margin: auto;
     box-shadow: 0 24px 64px rgba(1, 50, 54, 0.18);
 }
 
@@ -353,4 +355,131 @@
     padding: 36px 24px;
     color: #7a9e8a;
     font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .ms-page {
+        padding: 0 16px 28px;
+        gap: 16px;
+    }
+
+    .ms-card {
+        padding: 18px;
+    }
+
+    .ms-filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .ms-filters .tabs-container {
+        align-self: flex-start;
+    }
+
+    .ms-filters-right {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .ms-filters-right .btn {
+        width: 100%;
+    }
+
+    .ms-filters .filter-range {
+        width: 100%;
+        gap: 4px;
+    }
+
+    .ms-filters .filter-range-group,
+    .ms-filters .fr-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .ms-filters .fr-trigger {
+        width: 100%;
+        justify-content: center;
+        padding: 8px;
+    }
+
+    .ms-chart-bars {
+        gap: 28px;
+    }
+
+    .ms-bar-group {
+        width: 72px;
+    }
+
+    .ms-bar-track {
+        height: 120px;
+        width: 52px;
+    }
+
+    .ms-modal-overlay {
+        padding: 16px;
+    }
+
+    .ms-modal-header {
+        padding: 20px 16px 16px;
+    }
+
+    .ms-modal-body {
+        padding: 18px 16px;
+        gap: 16px;
+    }
+
+    .ms-modal-footer {
+        padding: 14px 16px;
+    }
+
+    .ms-modal-footer .btn {
+        flex: 1;
+    }
+
+    .ms-toggle-btn {
+        font-size: 12px;
+        padding: 9px 8px;
+        gap: 6px;
+    }
+
+    .ms-state {
+        padding: 40px 16px;
+    }
+
+    .ms-empty {
+        padding: 28px 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .ms-item {
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "icon ket  nominal"
+            "icon date date";
+        column-gap: 12px;
+        row-gap: 2px;
+    }
+
+    .ms-item-icon {
+        grid-area: icon;
+    }
+
+    .ms-item-ket {
+        grid-area: ket;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .ms-item-date {
+        grid-area: date;
+        text-align: left;
+    }
+
+    .ms-item-nominal {
+        grid-area: nominal;
+    }
 }

@@ -81,33 +81,6 @@
     white-space: nowrap;
 }
 
-.pmb-status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 12px;
-    border-radius: 20px;
-}
-.pmb-status-badge.active {
-    background: rgba(31, 201, 110, 0.12);
-    color: #1a8f4e;
-    border: 1px solid rgba(31, 201, 110, 0.25);
-}
-.pmb-status-badge.inactive {
-    background: rgba(248, 90, 90, 0.1);
-    color: #c0392b;
-    border: 1px solid rgba(248, 90, 90, 0.22);
-}
-.pmb-status-dot-sm {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-}
-
 .pmb-card-right {
     flex: 1;
     padding: 28px 72px 28px 32px;
@@ -287,99 +260,17 @@
 }
 .pmb-koordinat svg { font-size: 11px; color: #4EA771; }
 
-.pmb-staff-section {
-    margin: 0 24px 24px;
-    background: #ffffff;
-    border-radius: 16px;
-    border: 1px solid rgba(1, 50, 54, 0.06);
-    box-shadow: 0 2px 10px rgba(1, 50, 54, 0.04);
-    padding: 22px 24px;
-    animation: pmbFadeIn 0.4s ease 0.16s both;
-}
-
-.pmb-staff-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px;
-}
-
-.pmb-staff-card {
+.pmb-toolbar {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    padding: 14px 16px;
-    background: rgba(1, 50, 54, 0.025);
-    border-radius: 12px;
-    border: 1px solid rgba(1, 50, 54, 0.06);
-    transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-.pmb-staff-card:hover {
-    background: rgba(78, 167, 113, 0.06);
-    box-shadow: 0 4px 12px rgba(1, 50, 54, 0.06);
-}
-
-.pmb-staff-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 2px solid rgba(78, 167, 113, 0.2);
-    background: linear-gradient(135deg, #013236, #06767d);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Poppins', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: #ffffff;
-    flex-shrink: 0;
-}
-.pmb-staff-avatar img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.pmb-staff-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-}
-
-.pmb-staff-name {
-    font-family: 'Poppins', sans-serif;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #013236;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.pmb-staff-id {
-    font-family: 'Poppins', sans-serif;
-    font-size: 10.5px;
-    font-weight: 500;
-    color: #7a9e8a;
-}
-
-.pmb-staff-role {
-    display: inline-block;
-    font-family: 'Poppins', sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-    color: #2e7d52;
-    background: rgba(78, 167, 113, 0.1);
-    border-radius: 6px;
-    padding: 2px 8px;
-    margin-top: 2px;
-    width: fit-content;
+    margin-bottom: 16px;
 }
 
 @media (max-width: 768px) {
     .pmb-card {
-        margin: 0 16px 16px;
+        margin: 16px;
         flex-direction: column;
     }
     .pmb-card-left {
@@ -388,11 +279,19 @@
         border-bottom: 1px solid rgba(78, 167, 113, 0.15);
         padding: 24px 20px;
     }
-    .pmb-card-right { padding: 20px; }
+    .pmb-card-right { padding: 20px 56px 20px 20px; }
     .pmb-mid-row {
         margin: 0 16px 16px;
         grid-template-columns: 1fr;
     }
-    .pmb-staff-section { margin: 0 16px 20px; }
-    .pmb-staff-grid { grid-template-columns: 1fr; }
+
+    .pmb-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .pmb-toolbar .btn {
+        width: 100%;
+    }
 }

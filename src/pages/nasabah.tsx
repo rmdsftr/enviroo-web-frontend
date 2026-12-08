@@ -166,7 +166,7 @@ export default function NasabahPage() {
                     />
                 )}
 
-                <div style={{ display: "flex", justifyContent: "flex-end", padding: "0 24px" }}>
+                <div className="nasabah-pagination">
                     <Pagination
                         currentPage={currentPage}
                         totalPages={totalPages}

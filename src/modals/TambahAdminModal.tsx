@@ -111,10 +111,7 @@ export function TambahAdminModal({ bankId, adminId, userRole, onStaffAdded, onCl
 
                 {!isAddingNewUser ? (
                     <form onSubmit={handleTambahAdmin} style={{ display: "flex", flexDirection: "column", overflow: "hidden" }}>
-                        <div
-                            className="regis-modal-body"
-                            style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 24, padding: "24px", overflowY: "auto", flex: 1 }}
-                        >
+                        <div className="regis-modal-body regis-admin-grid">
                             <div className="regis-form-group" style={{ marginBottom: 0 }}>
                                 <label className="regis-label">Pilih Akun <span className="required">*</span></label>
                                 <p style={{ fontSize: 12, color: "#888", marginBottom: 12, marginTop: 0 }}>
@@ -123,7 +120,7 @@ export function TambahAdminModal({ bankId, adminId, userRole, onStaffAdded, onCl
                                 <div style={{ marginBottom: 10 }}>
                                     <SearchBar placeholder="Cari nama atau email..." value={searchUser} onChange={setSearchUser} width="100%" />
                                 </div>
-                                <div className="regis-admin-table-wrapper" style={{ maxHeight: 340, overflowY: "auto" }}>
+                                <div className="regis-admin-table-wrapper regis-admin-table-scroll">
                                     <table className="regis-admin-table">
                                         <thead style={{ position: "sticky", top: 0, zIndex: 10 }}>
                                             <tr>
@@ -210,14 +207,14 @@ export function TambahAdminModal({ bankId, adminId, userRole, onStaffAdded, onCl
                             </div>
                         </div>
 
-                        <div className="regis-modal-footer" style={{ flexShrink: 0, justifyContent: "space-between" }}>
+                        <div className="regis-modal-footer regis-modal-footer--split">
                             <Button
                                 type="button" color="primary" variant="ghost" size="default" isRounded icon={<FaUserPlus />}
                                 onClick={() => setIsAddingNewUser(true)}
                             >
                                 Tambahkan Akun Baru
                             </Button>
-                            <div style={{ display: "flex", gap: "12px" }}>
+                            <div className="regis-modal-actions">
                                 <Button type="button" color="primary" variant="outline" size="default" onClick={onClose} disabled={isSubmitting}>
                                     Batal
                                 </Button>

@@ -161,29 +161,13 @@ export default function RegisNasabahPage() {
                 <form onSubmit={handleSubmit}>
                     <div className="regis-form-card">
 
-                        <div style={{ display: "flex", borderBottom: "1px solid #eef6f0" }}>
+                        <div className="regis-nasabah-tabs">
                             {(["manual", "existing"] as Mode[]).map((m) => (
                                 <button
                                     key={m}
                                     type="button"
                                     onClick={() => handleModeSwitch(m)}
-                                    style={{
-                                        flex: 1,
-                                        padding: "16px",
-                                        border: "none",
-                                        background: mode === m ? "#f4fbf6" : "transparent",
-                                        borderBottom: mode === m ? "2px solid #4EA771" : "2px solid transparent",
-                                        fontFamily: "var(--ff-sans)",
-                                        fontSize: "13px",
-                                        fontWeight: mode === m ? 700 : 500,
-                                        color: mode === m ? "#013236" : "#6b8a78",
-                                        cursor: "pointer",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        gap: "8px",
-                                        transition: "all 0.15s",
-                                    }}
+                                    className={`regis-nasabah-tab${mode === m ? " regis-nasabah-tab--active" : ""}`}
                                 >
                                     {m === "manual" ? <FaUserPlus /> : <FaUsers />}
                                     {m === "manual" ? "Data Nasabah Baru" : "Dari Akun yang Ada"}
@@ -226,7 +210,7 @@ export default function RegisNasabahPage() {
 
                         {mode === "manual" && (
                             <div className="regis-section">
-                                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
+                                <div className="regis-nasabah-grid">
                                     <div className="nasabah-form-group">
                                         <label className="nasabah-label" htmlFor="nik">ID Pengguna <span className="required">*</span></label>
                                         <Input id="nik" variant="solid" className="nasabah-input-override" inputSize="large" fullWidth placeholder="Masukkan ID Pengguna" value={formData.nik} onChange={setField("nik")} required maxLength={25} />
@@ -244,7 +228,7 @@ export default function RegisNasabahPage() {
                                         <Input id="nowa" type="tel" variant="solid" className="nasabah-input-override" inputSize="large" fullWidth placeholder="081234567890" value={formData.noWa} onChange={setField("noWa")} required />
                                     </div>
                                     {!isAdminBsu && !isAdminBsm && (
-                                        <div className="nasabah-form-group" style={{ gridColumn: "1 / -1" }}>
+                                        <div className="nasabah-form-group full-width">
                                             <label className="nasabah-label">Afiliasi Bank Sampah {(!isAdminBsi || isBsuNasabah) && <span className="required">*</span>}</label>
                                             <Dropdown
                                                 className="nasabah-dropdown-override"
@@ -258,7 +242,7 @@ export default function RegisNasabahPage() {
                                             />
                                         </div>
                                     )}
-                                    <div className="nasabah-form-group" style={{ gridColumn: "1 / -1" }}>
+                                    <div className="nasabah-form-group full-width">
                                         <label className="nasabah-label" htmlFor="noRekening">No. Rekening</label>
                                         <Input id="noRekening" variant="solid" className="nasabah-input-override" inputSize="large" fullWidth placeholder="Kosongkan untuk menggunakan ID nasabah secara otomatis" value={formData.noRekening} onChange={setField("noRekening")} />
                                     </div>
@@ -276,9 +260,9 @@ export default function RegisNasabahPage() {
 
                         {mode === "existing" && (
                             <div className="regis-section">
-                                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "28px", alignItems: "start" }}>
+                                <div className="regis-nasabah-pick">
 
-                                    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                                    <div className="regis-nasabah-pick-col">
                                         <div className="nasabah-form-group" style={{ margin: 0 }}>
                                             <label className="nasabah-label">Cari Akun <span className="required">*</span></label>
                                             {isLoadingUsers ? (
@@ -319,7 +303,7 @@ export default function RegisNasabahPage() {
                                         )}
                                     </div>
 
-                                    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                                    <div className="regis-nasabah-pick-col">
                                         {showAfiliasi && (
                                             <div className="nasabah-form-group" style={{ margin: 0 }}>
                                                 <label className="nasabah-label">Afiliasi Bank Sampah <span className="required">*</span></label>
@@ -337,7 +321,7 @@ export default function RegisNasabahPage() {
                                             <label className="nasabah-label" htmlFor="noRekeningEx">No. Rekening</label>
                                             <Input id="noRekeningEx" variant="solid" className="nasabah-input-override" inputSize="large" fullWidth placeholder="Kosongkan untuk menggunakan ID nasabah secara otomatis" value={formData.noRekening} onChange={setField("noRekening")} />
                                         </div>
-                                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                                        <div className="regis-nasabah-saldo-pair">
                                             <div className="nasabah-form-group" style={{ margin: 0 }}>
                                                 <label className="nasabah-label" htmlFor="saldoRupiahEx">Saldo Rupiah Awal</label>
                                                 <Input id="saldoRupiahEx" type="text" inputMode="decimal" variant="solid" className="nasabah-input-override" inputSize="large" fullWidth placeholder="0" iconLeft={<span style={{ fontWeight: 600 }}>Rp</span>} value={formData.saldoRupiah} onChange={(e) => setFormData((p) => ({ ...p, saldoRupiah: formatDecimalInput(e.target.value) }))} />
@@ -352,7 +336,7 @@ export default function RegisNasabahPage() {
                             </div>
                         )}
 
-                        <div className="regis-section" style={{ display: "flex", justifyContent: "flex-end", gap: "12px", paddingTop: "20px", paddingBottom: "20px" }}>
+                        <div className="regis-section regis-nasabah-footer">
                             <Button type="button" color="primary" variant="outline" size="default" onClick={() => navigate(backPath)} disabled={isSubmitting}>
                                 Batal
                             </Button>

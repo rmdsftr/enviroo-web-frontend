@@ -52,3 +52,9 @@
 .btn-register:active {
     transform: translateY(0);
 }
+
+@media (max-width: 768px) {
+    .bsu-table-section {
+        padding: 0 16px 20px;
+    }
+}

@@ -750,6 +750,10 @@
 }
 
 @media (max-width: 768px) {
+    .profil-bank-tabs {
+        margin: 0 16px 20px;
+    }
+
     .riwayat-tab-content {
         margin: 0 16px 20px;
     }

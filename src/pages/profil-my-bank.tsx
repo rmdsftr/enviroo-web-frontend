@@ -288,10 +288,7 @@ export default function ProfilMyBankPage() {
             {activeTab === "Staff" && (
                 <div className="nasabah-tab-content">
                     <div className="bsu-table-section">
-                        <div
-                            className="nasabah-toolbar"
-                            style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", marginBottom: "16px" }}
-                        >
+                        <div className="pmb-toolbar">
                             <FilterPill
                                 options={[
                                     { label: "Semua", value: "all" },
