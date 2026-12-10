@@ -18,6 +18,7 @@ dist-ssr
 
 # Claude
 .claude/
+.github
 
 # Temporary files
 out.txt

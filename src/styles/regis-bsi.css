@@ -919,6 +919,12 @@
     color: #013236;
 }
 
+.regis-nasabah-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
 .regis-nasabah-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -981,6 +987,10 @@
     }
 
     .regis-nasabah-footer .btn {
+        width: 100%;
+    }
+
+    .regis-nasabah-toolbar .btn {
         width: 100%;
     }
 }

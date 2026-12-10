@@ -7,13 +7,14 @@ import Input from "../components/input";
 import Button from "../components/button";
 import Dropdown from "../components/dropdown";
 import SearchableInput, { type SearchableOption } from "../components/searchable-input";
+import ImportNasabahModal from "../modals/ImportNasabahModal";
 import { NasabahService } from "../services/nasabah.service";
 import { BsiService } from "../services/bsi.service";
 import { UsersService } from "../services/users.service";
 import { getApiError } from "../utils/error.utils";
 import { formatDecimalInput, parseDecimalInput } from "../utils/number.utils";
 import type { NonAdminUser } from "../types/users.type";
-import { FaCircleInfo, FaUserPlus, FaUsers } from "react-icons/fa6";
+import { FaCircleInfo, FaFileExcel, FaUserPlus, FaUsers } from "react-icons/fa6";
 import "../styles/regis-bsi.css";
 import "../styles/nasabah.css";
 import "../styles/layout.css";
@@ -46,6 +47,7 @@ export default function RegisNasabahPage() {
         afiliasi: "", noRekening: "", saldoRupiah: "", saldoPoin: "",
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isImportOpen, setIsImportOpen] = useState(false);
     const [notif, setNotif] = useState<{ message: string; type: "success" | "error" | "warning" } | null>(null);
 
     useEffect(() => {
@@ -142,6 +144,16 @@ export default function RegisNasabahPage() {
         }
     };
 
+    const importBankOptions = isAdminBsi
+        ? [{ label: "Langsung di bawah BSI saya", value: user?.bank_id || "" }, ...afiliasiOptions]
+        : [];
+
+    const handleImportSuccess = (pesan: string) => {
+        setIsImportOpen(false);
+        setNotif({ message: pesan, type: "success" });
+        setTimeout(() => navigate(backPath), 1800);
+    };
+
     const showAfiliasi = !isAdminBsu && !isAdminBsm && (!isAdminBsi || isBsuNasabah);
     const afiliasiDisabled = isAdminBsi && !isBsuNasabah;
     const afiliasiPlaceholder = afiliasiDisabled
@@ -158,6 +170,20 @@ export default function RegisNasabahPage() {
             />
 
             <div className="regis-bsi">
+                <div className="regis-nasabah-toolbar">
+                    <Button
+                        type="button"
+                        icon={<FaFileExcel />}
+                        color="primary"
+                        variant="outline"
+                        size="default"
+                        isRounded
+                        onClick={() => setIsImportOpen(true)}
+                    >
+                        Import Excel
+                    </Button>
+                </div>
+
                 <form onSubmit={handleSubmit}>
                     <div className="regis-form-card">
 
@@ -347,6 +373,15 @@ export default function RegisNasabahPage() {
                     </div>
                 </form>
             </div>
+
+            <ImportNasabahModal
+                isOpen={isImportOpen}
+                onClose={() => setIsImportOpen(false)}
+                adminId={user?.identity_id || ""}
+                defaultBankId={user?.bank_id || ""}
+                bankOptions={importBankOptions}
+                onSuccess={handleImportSuccess}
+            />
 
             {notif && (
                 <PopupNotifikasi
