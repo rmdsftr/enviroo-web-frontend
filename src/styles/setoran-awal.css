@@ -1,0 +1,80 @@
+.sa-modal-box {
+    max-width: 640px;
+}
+
+.sa-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sa-row {
+    display: grid;
+    grid-template-columns: 1fr 150px 36px;
+    gap: 10px;
+    align-items: end;
+}
+
+.sa-row .input-icon-right {
+    line-height: normal;
+    margin: -4px 0;
+}
+
+.sa-hapus {
+    height: 40px;
+    width: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--c-border);
+    background: var(--c-surface);
+    color: var(--c-danger-600);
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    transition: background-color var(--t-fast), border-color var(--t-fast), opacity var(--t-fast);
+}
+
+.sa-hapus:hover:not(:disabled) {
+    background-color: var(--c-danger-bg);
+    border-color: var(--c-danger);
+}
+
+.sa-hapus:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.sa-tambah {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ff-sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--c-primary);
+    background: none;
+    border: 1px dashed var(--c-border-strong);
+    border-radius: var(--r-pill);
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: background-color var(--t-fast), border-color var(--t-fast), opacity var(--t-fast);
+}
+
+.sa-tambah:hover:not(:disabled) {
+    background-color: var(--c-primary-50);
+    border-color: var(--c-primary);
+}
+
+.sa-tambah:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-style: solid;
+    color: var(--c-text-muted);
+}
+
+@media (max-width: 560px) {
+    .sa-row {
+        grid-template-columns: 1fr 104px 36px;
+    }
+}

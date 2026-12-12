@@ -147,6 +147,18 @@
     color: var(--c-primary);
 }
 
+.custom-dropdown-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.custom-dropdown-header .custom-dropdown-badges {
+    margin: -4px 0;
+}
+
 .custom-dropdown-empty {
     padding: 14px 12px;
     font-size: 12.5px;

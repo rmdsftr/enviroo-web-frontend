@@ -30,11 +30,13 @@ import Table from "../components/table";
 import FilterRange from "../components/filter-range";
 import SearchBar from "../components/search";
 import Pagination from "../components/pagination";
+import Button from "../components/button";
+import SetoranAwalModal from "../modals/SetoranAwalModal";
 
 import {
     FaUser, FaIdCard, FaEnvelope, FaWhatsapp, FaCreditCard, FaBuilding,
     FaGear, FaEye, FaEyeSlash, FaStar, FaCalendarDays,
-    FaToggleOff, FaMoneyBillWave, FaUserShield, FaTrashCan,
+    FaToggleOff, FaMoneyBillWave, FaUserShield, FaTrashCan, FaPlus,
 } from "react-icons/fa6";
 import { type RiwayatSetoranNasabahItem } from "../services/setoran.service";
 import { type RiwayatBagiHasilNasabahItem } from "../services/bagi_hasil_penjualan.service";
@@ -51,7 +53,7 @@ export default function ProfilNasabahPage() {
     const {
         nasabah, setNasabah, saldo, loading,
         setoranLoading, setoranSearch, setSetoranSearch,
-        setoranFrom, setoranTo, setSetoranRange, pagedSetoran, setSetoranPage,
+        setoranFrom, setoranTo, setSetoranRange, pagedSetoran, setSetoranPage, refreshSetoran,
         bagiHasilLoading, bagiHasilSearch, setBagiHasilSearch,
         bagiHasilFrom, bagiHasilTo, setBagiHasilRange, pagedBagiHasil, setBagiHasilPage,
         penarikanLoading, penarikanSearch, setPenarikanSearch,
@@ -65,6 +67,18 @@ export default function ProfilNasabahPage() {
     const [reactivateData, setReactivateData] = useState<ReactivateNasabahResponse["data"] | null>(null);
     const [popupNotif, setPopupNotif] = useState<{ message: string; type: "success" | "error" | "warning" } | null>(null);
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+    const [isSetoranAwalOpen, setIsSetoranAwalOpen] = useState(false);
+
+    const bisaInputSetoranAwal =
+        (role === "admin_bsi" || role === "admin_bsu" || role === "admin_bsm") &&
+        !!user?.identity_id &&
+        nasabah?.status_nasabah !== "nonaktif";
+
+    const handleSetoranAwalSuccess = (pesan: string) => {
+        setIsSetoranAwalOpen(false);
+        setPopupNotif({ message: pesan, type: "success" });
+        refreshSetoran();
+    };
 
     const handleToggleAktivasi = async () => {
         if (!nasabah || !id) return;
@@ -260,7 +274,17 @@ export default function ProfilNasabahPage() {
                                 columns={SETORAN_COLUMNS}
                                 data={pagedSetoran.items}
                                 rowKey={(row) => row.setoran_id}
-                                emptyMessage="Belum ada riwayat setoran."
+                                emptyMessage={bisaInputSetoranAwal ? (
+                                    <Button
+                                        color="primary"
+                                        size="small"
+                                        isRounded
+                                        icon={<FaPlus />}
+                                        onClick={() => setIsSetoranAwalOpen(true)}
+                                    >
+                                        Input Setoran Awal
+                                    </Button>
+                                ) : "Belum ada riwayat setoran."}
                                 onRowClick={(row) => navigate(`${rolePrefix}/riwayat/setoran/${row.setoran_id}`, { state: { breadcrumbTrail } })}
                             />
                             <div className="riwayat-pagination-row">
@@ -339,6 +363,16 @@ export default function ProfilNasabahPage() {
                 cancelText="Batal"
                 onConfirm={() => { setShowDeleteConfirm(false); handleDeleteNasabah(); }}
                 onCancel={() => setShowDeleteConfirm(false)}
+            />
+
+            <SetoranAwalModal
+                isOpen={isSetoranAwalOpen}
+                bankId={nasabah.bank_id}
+                nasabahId={nasabah.nasabah_id}
+                namaNasabah={nasabah.nama}
+                adminId={user?.identity_id ?? ""}
+                onClose={() => setIsSetoranAwalOpen(false)}
+                onSuccess={handleSetoranAwalSuccess}
             />
 
             {popupNotif && (

@@ -142,7 +142,7 @@ export function useProfilNasabahData(id: string | undefined) {
         setSetoranSearch: (v: string) => { setSetoranSearch(v); setSetoranPage(1); },
         setoranFrom, setoranTo,
         setSetoranRange: (f: string, t: string) => { setSetoranFrom(f); setSetoranTo(t); setSetoranPage(1); },
-        pagedSetoran, setSetoranPage,
+        pagedSetoran, setSetoranPage, refreshSetoran: fetchSetoran,
         bagiHasilLoading, bagiHasilSearch,
         setBagiHasilSearch: (v: string) => { setBagiHasilSearch(v); setBagiHasilPage(1); },
         bagiHasilFrom, bagiHasilTo,

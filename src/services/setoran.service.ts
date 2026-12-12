@@ -33,6 +33,23 @@ interface GetSetoranDetailResponse {
     data: SetoranDetail;
 }
 
+export interface ItemSetoranAwal {
+    sampah_id: string;
+    qty: number;
+}
+
+export interface SesiSetoranAwal {
+    penimbangan_id: string;
+    jadwal_id: string;
+    tanggal_sesi: string;
+    baru_dibuat: boolean;
+}
+
+export interface HasilInputSetoranAwal {
+    setoran_id: string;
+    total_item: number;
+}
+
 export const SetoranService = {
     async getDetailSetoran(setoranId: string): Promise<SetoranDetail> {
         const response = await api.get<GetSetoranDetailResponse>(`/setoran/detail/${setoranId}`);
@@ -44,5 +61,26 @@ export const SetoranService = {
             `/setoran/riwayat/${nasabahId}`
         );
         return response.data.data;
+    },
+
+    async siapkanSesiSetoranAwal(bankId: string, adminId: string): Promise<SesiSetoranAwal> {
+        const response = await api.post<{ message: string; data: SesiSetoranAwal }>(
+            `/setoran/awal/sesi/${bankId}`,
+            { admin_id: adminId }
+        );
+        return response.data.data;
+    },
+
+    async inputSetoranAwal(
+        bankId: string,
+        nasabahId: string,
+        adminId: string,
+        items: ItemSetoranAwal[]
+    ): Promise<HasilInputSetoranAwal> {
+        const response = await api.post<{ message: string; setoran_id: string; total_item: number }>(
+            `/setoran/awal/input/${bankId}/${nasabahId}`,
+            { admin_id: adminId, items }
+        );
+        return { setoran_id: response.data.setoran_id, total_item: response.data.total_item };
     },
 };

@@ -1,10 +1,10 @@
-import { useState, useRef, useEffect, type SelectHTMLAttributes } from "react";
+import { useState, useRef, useEffect, type ReactNode, type SelectHTMLAttributes } from "react";
 import { createPortal } from "react-dom";
 import { FaChevronDown, FaCheck } from "react-icons/fa6";
 import "../styles/dropdown.css";
 
 interface DropdownProps extends SelectHTMLAttributes<HTMLSelectElement> {
-    options: { label: string; value: string | number }[];
+    options: { label: string; value: string | number; badges?: ReactNode }[];
     placeholder?: string;
     fullWidth?: boolean;
     dropdownSize?: "small" | "default" | "large";
@@ -97,6 +97,9 @@ export default function Dropdown({
                 <span className={`custom-dropdown-value ${!selectedOption ? "placeholder" : ""}`}>
                     {selectedOption ? selectedOption.label : placeholder}
                 </span>
+                {selectedOption?.badges && (
+                    <span className="custom-dropdown-badges">{selectedOption.badges}</span>
+                )}
                 <span className="dropdown-icon">
                     <FaChevronDown />
                 </span>
@@ -119,7 +122,14 @@ export default function Dropdown({
                                         onClick={() => handleOptionSelect(opt.value)}
                                     >
                                         <span className="item-label">{opt.label}</span>
-                                        {isSelected && <FaCheck className="item-check" />}
+                                        {opt.badges ? (
+                                            <span className="custom-dropdown-badges">
+                                                {opt.badges}
+                                                {isSelected && <FaCheck className="item-check" />}
+                                            </span>
+                                        ) : (
+                                            isSelected && <FaCheck className="item-check" />
+                                        )}
                                     </div>
                                 );
                             })
